@@ -10,6 +10,7 @@ article{background:#fff;border:1px solid #c5cdd3;border-left:7px solid #0f9295;m
 article.flag{border-left-color:#b0159b}article img{width:224px;border:1px solid #c5cdd3;display:block}
 pre{font:12.5px/1.4 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5f6;padding:8px 10px;margin:6px 0 0;max-height:88px;overflow:auto}
 .v{font-weight:700;font-size:16px;color:#0b7376}.flag .v{color:#9b1088}td{padding:2px 12px 2px 0;font-size:13.5px}td:last-child{text-align:right;font-variant-numeric:tabular-nums}.m{color:#5c6973;font-size:13px}
+@media(max-width:1000px){main{padding:0 14px;margin:12px auto}h2{margin:16px 0 8px}article{grid-template-columns:150px 150px 1fr 178px;gap:12px;padding:10px 12px;margin-bottom:9px}article img{width:150px}form{grid-template-columns:1fr 1fr}}
 </style>
 <header><b>PasteGate</b><span>checks what a page puts on the clipboard, on this computer</span></header>
 <main><h2>Check two screenshots and a text</h2>
@@ -17,5 +18,5 @@ pre{font:12.5px/1.4 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhe
 <label>Copied text<textarea name="text" required></textarea></label><button>Check</button></form>
 <h2>Last checks</h2>{% for x in last %}<article class="{{ 'flag' if x.flag }}"><img src="data:image/jpeg;base64,{{ x.before }}" alt="before"><img src="data:image/jpeg;base64,{{ x.after }}" alt="after">
 <div><span class="v">{{ 'Held back' if x.flag else 'Passed' }}</span> <span class="m">{{ x.host }}, {{ x.at }}</span><pre>{{ x.text }}</pre></div>
-<table><tr><td>Fused score (limit {{ x.limit }})<td>{{ '%.2f' % x.score }}<tr><td>Page head<td>{{ '%.1f' % x.page }}<tr><td>Pair head<td>{{ '%.1f' % x.pair }}<tr><td>Command head<td>{{ '%.1f' % x.cmd }}<tr><td>Time<td>{{ '%.0f' % x.ms.service }} ms</table></article>
+<table><tr><td>Score (limit {{ x.limit }})<td>{{ '%.2f' % x.score }}<tr><td>Page head<td>{{ '%.1f' % x.page }}<tr><td>Pair head<td>{{ '%.1f' % x.pair }}<tr><td>Command head<td>{{ '%.1f' % x.cmd }}<tr><td>Time<td>{{ '%.0f' % x.ms.service }} ms</table></article>
 {% else %}<p class="m">Nothing has been checked yet.</p>{% endfor %}</main></html>
