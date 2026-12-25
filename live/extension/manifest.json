@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "PasteGate",
+  "version": "1.0",
+  "description": "__MSG_about__",
+  "default_locale": "en",
+  "minimum_chrome_version": "119",
+  "permissions": ["storage", "clipboardWrite"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "PasteGate" },
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "exclude_matches": ["http://127.0.0.1:8765/*"], "js": ["hook.js"], "run_at": "document_start", "world": "MAIN", "all_frames": true, "match_origin_as_fallback": true },
+    { "matches": ["<all_urls>"], "exclude_matches": ["http://127.0.0.1:8765/*"], "js": ["guard.js"], "run_at": "document_start", "all_frames": true, "match_origin_as_fallback": true }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "about": { "message": "Checks a command that a web page puts on the clipboard, on this computer, before you can paste it." },
+  "title": { "message": "This page tried to copy a suspicious command" },
+  "advice": { "message": "The text below was not copied. Genuine human checks and repairs never ask you to paste a command into Run, a terminal or File Explorer." },
+  "why_page": { "message": "The page looks like known fake checks." },
+  "why_pair": { "message": "The copied text does not fit what the page shows." },
+  "why_cmd": { "message": "The command looks like those used to install malware." },
+  "why_sum": { "message": "The page and the command together look suspicious." },
+  "keep": { "message": "Do not copy" },
+  "anyway": { "message": "Copy anyway" }
+}

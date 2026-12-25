@@ -44,6 +44,7 @@ Lures first seen up to 30 June 2026 are training records and lures first seen fr
 | `lure_screenshots/lure_screenshots_01.zip` to `_41.zip` | the 12,981 screenshots of the tracker records (`data/shots/NAME.webp`) |
 | `benign_screenshots/benign_screenshots_01.zip` to `_46.zip` | the 5,516 screenshots of the benign pages (`data/shots_benign/NAME.webp`) |
 | `code/` | the scripts that collected the records, captured the benign pages, read the text, assembled the table, built changed copies of the lures in which parts are exchanged with benign parts, and trained and tested page-and-command detectors (Python with PyTorch, Transformers, PEFT, scikit-learn and LightGBM; PowerShell for the text recognition) |
+| `live/` | a Chrome extension (English and Arabic) with a local Flask service that checks a text at the moment a page writes it to the clipboard; see `live/README.md` |
 
 Every archive is self-contained and carries its paths. Unpacking all of them into the folder that holds `code/` restores the layout that the scripts expect. The small pictures and image features used by the scripts are rebuilt with `code/thumbs.py` and `code/embed.py`.
 
