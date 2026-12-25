@@ -1,0 +1,13 @@
+"""Addresses of the benign side: popular sites (Tranco) and documentation pages linked by the tldr project."""
+import json, sys, io, re, zipfile, urllib.request, random, collections
+B = sys.argv[1]; g = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'research-client'}), timeout=60).read()
+i = json.loads(g('https://tranco-list.eu/api/lists/date/latest')); b = g(f"https://tranco-list.eu/download/{i['list_id']}/6000").decode(); T = [l.split(',')[1].strip() for l in b.splitlines() if ',' in l]
+bad = re.compile(r'porn|xxx|sex|xvid|xnxx|hamster|adult|cam4|chaturb|stripch|bet|casino|slot|torrent|erome|hentai|nude|escort|onlyfans', re.I); T = [d for d in T if not bad.search(d)]
+z = g('https://github.com/tldr-pages/tldr/releases/latest/download/tldr-pages.en.zip'); Z = zipfile.ZipFile(io.BytesIO(z)); L = collections.OrderedDict()
+for n in sorted(Z.namelist()):
+    if n.endswith('.md'):
+        for u in re.findall(r'More information: <(https?://[^>]+)>', Z.read(n).decode('utf8', 'replace')): L.setdefault(u, n)
+random.seed(5); by = collections.defaultdict(list); [by[re.sub(r'^https?://(www\.)?([^/]+).*', r'\2', u)].append(u) for u in L]
+docs = [u for h in sorted(by) for u in random.sample(by[h], min(len(by[h]), 12 if h in ('github.com',) else 3))]; random.shuffle(docs)
+extra = ['https://brew.sh', 'https://scoop.sh', 'https://chocolatey.org/install', 'https://rustup.rs', 'https://ollama.com/download', 'https://bun.sh', 'https://docs.deno.com/runtime/getting_started/installation/', 'https://get.docker.com', 'https://docs.astral.sh/uv/getting-started/installation/', 'https://ohmyz.sh', 'https://starship.rs', 'https://volta.sh', 'https://nixos.org/download/', 'https://pnpm.io/installation', 'https://python-poetry.org/docs/', 'https://tailscale.com/download/linux', 'https://code.claude.com/docs/en/setup', 'https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows', 'https://k3s.io', 'https://helm.sh/docs/intro/install/', 'https://minikube.sigs.k8s.io/docs/start/', 'https://fly.io/docs/flyctl/install/', 'https://supabase.com/docs/guides/local-development/cli/getting-started', 'https://ohmyposh.dev/docs/installation/windows', 'https://www.nushell.sh/book/installation.html', 'https://zed.dev/download', 'https://fnm.vercel.app', 'https://sdkman.io/install', 'https://rvm.io/rvm/install', 'https://golangci-lint.run/welcome/install/']
+json.dump(dict(tranco_id=i['list_id'], sites=T, docs=extra + docs), open(B + '/data/lists/benign_urls.json', 'w'), indent=0); print('tranco', i['list_id'], len(T), 'tldr links', len(L), 'hosts', len(by), 'docs kept', len(docs) + len(extra))
